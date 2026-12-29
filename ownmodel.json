@@ -1,0 +1,7 @@
+{
+  "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "system": "You are the user's own assistant, tuned on their own work.",
+  "data_dir": "data",
+  "runs_dir": "runs",
+  "export_dir": "export"
+}
