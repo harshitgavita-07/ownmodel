@@ -1,0 +1,18 @@
+[project]
+name = "ownmodel"
+version = "0.1.0"
+description = "Turn your own chat history into a model that is yours: tune, score against a baseline, export to Ollama and Hugging Face."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["torch>=2.0", "transformers>=4.40", "peft>=0.10", "numpy", "gguf"]
+
+[project.scripts]
+ownmodel = "ownmodel.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ownmodel"]
