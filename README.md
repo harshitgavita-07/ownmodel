@@ -58,6 +58,8 @@ The tuned model picked up the opening move and the length and then loops; the ba
 
 Read the table as a smoke test of the loop, not a benchmark. Nine held-out examples is enough to see a direction, not enough to claim a result. Replace `examples/chats.jsonl` with your own export and the numbers become about you.
 
+The demo adapter is published: https://huggingface.co/Gavita/ownmodel-demo
+
 Not tested here: `ollama create`. The GGUF is valid (llama architecture, 272 tensors, read back with the `gguf` parser) and the Modelfile is generated, but Ollama's download is blocked on this machine, so the one command that loads it into Ollama is documented rather than demonstrated.
 
 ## Example data
