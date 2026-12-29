@@ -1,0 +1,7 @@
+data/
+runs/
+export/
+*.gguf
+__pycache__/
+*.egg-info/
+.venv/
