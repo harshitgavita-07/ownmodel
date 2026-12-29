@@ -43,10 +43,22 @@ Measured on one CPU core, no GPU, 2 GB RAM, 60 synthetic demo conversations spli
 | --- | --- |
 | data | 60 conversations, 51 train, 9 held-out |
 | train | SmolLM2-135M-Instruct, 150 steps, 61s, loss 2.14 to 0.91, 921,600 of 135,436,608 params trainable |
-| eval | baseline F1 0.094, perplexity 97.82; tuned F1 0.137, perplexity 6.08, 9 held-out examples |
-| export | 270 MB f16 GGUF, 272 tensors, Llama architecture |
+| eval | token F1 0.094 to 0.137, ROUGE-L 0.083 to 0.112, perplexity 97.82 to 6.08 |
+| export | 270 MB f16 GGUF, 272 tensors, llama architecture, 8192 context |
 
-Read that table as a smoke test of the loop, not a benchmark. Nine held-out examples is enough to see the direction, not enough to claim a result. Replace `examples/chats.jsonl` with your own export and the numbers become about you.
+Same prompt, both panes, live from `ownmodel chat`:
+
+> **my docker build is slow, whats the move**
+>
+> baseline, 7.5s: "Your Docker build is slow, and it's likely due to the following reasons: 1. CPU usage... 2. Memory..."
+>
+> tuned, 2.9s: "measure first. then it is one out of a lot of out of one out of a lot of things in one place."
+
+The tuned model picked up the opening move and the length and then loops; the baseline answers a different question in a generic voice. That is the honest picture at 135M parameters and 150 steps, and it is why the corpus matters more than the step count.
+
+Read the table as a smoke test of the loop, not a benchmark. Nine held-out examples is enough to see a direction, not enough to claim a result. Replace `examples/chats.jsonl` with your own export and the numbers become about you.
+
+Not tested here: `ollama create`. The GGUF is valid (llama architecture, 272 tensors, read back with the `gguf` parser) and the Modelfile is generated, but Ollama's download is blocked on this machine, so the one command that loads it into Ollama is documented rather than demonstrated.
 
 ## Example data
 
